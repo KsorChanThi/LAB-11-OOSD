@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>BookStore | Danh mục sách</title>
+    <link rel="stylesheet" th:href="@{/css/bookstore.css}">
+</head>
+<body>
+<header class="topbar">
+    <a class="brand" th:href="@{/catalog}"><span class="brand-mark">B</span> BookStore</a>
+    <nav>
+        <a class="nav-link active" th:href="@{/catalog}">Danh mục</a>
+        <a class="nav-link" th:href="@{/cart}">Giỏ hàng</a>
+        <a class="nav-link" href="#admin" sec:authorize="hasRole('BOSS')">Quản trị</a>
+    </nav>
+    <div class="account-actions">
+        <span class="user-label" sec:authorize="isAuthenticated()" sec:authentication="name"></span>
+        <a class="button button-quiet" th:href="@{/login}" sec:authorize="!isAuthenticated()">Đăng nhập</a>
+        <form th:action="@{/logout}" method="post" sec:authorize="isAuthenticated()"><button class="button button-quiet" type="submit">Đăng xuất</button></form>
+    </div>
+</header>
+<main class="page-shell">
+    <section class="hero">
+        <div>
+            <p class="eyebrow">KHÔNG GIAN SÁCH CỦA BẠN</p>
+            <h1>Mỗi cuốn sách mở ra<br><span>một thế giới mới.</span></h1>
+            <p class="hero-copy">Khám phá sách được tuyển chọn, tìm nhanh theo tên, tác giả hoặc thể loại.</p>
+        </div>
+        <div class="hero-art" aria-hidden="true"><div class="book-illustration"><i></i><i></i><i></i></div><span>READ<br>MORE</span></div>
+    </section>
+
+    <div class="notice" th:if="${message}" th:text="${message}"></div>
+
+    <section class="catalog-section">
+        <div class="section-heading">
+            <div><p class="eyebrow">BỘ SƯU TẬP</p><h2>Sách dành cho bạn</h2></div>
+            <form class="search-form" th:action="@{/catalog}" method="get">
+                <label class="sr-only" for="keyword">Tìm sách</label>
+                <input id="keyword" name="keyword" type="search" placeholder="Tên sách, tác giả, thể loại..." th:value="${keyword}">
+                <button type="submit" aria-label="Tìm kiếm">⌕</button>
+            </form>
+        </div>
+        <div class="catalog-meta"><span th:text="${books.size()} + ' đầu sách'"></span><a th:href="@{/catalog}">Xóa bộ lọc</a></div>
+        <div class="book-grid" th:if="${!books.isEmpty()}">
+            <article class="book-card" th:each="book, stat : ${books}">
+                <a class="cover" th:classappend="${'cover-' + (stat.index % 5)}" th:href="@{/books/{id}(id=${book.id})}">
+                    <span class="cover-kicker" th:text="${book.genre}"></span><strong th:text="${book.name}"></strong><small th:text="${book.author}"></small>
+                </a>
+                <div class="book-info">
+                    <div class="book-title-row"><a class="book-title" th:href="@{/books/{id}(id=${book.id})}" th:text="${book.name}"></a><span class="stock-pill" th:classappend="${stockMap.get(book).isZeroOrNegative()} ? ' out' : ''" th:text="${stockMap.get(book)} + ' cuốn'"></span></div>
+                    <p class="book-author" th:text="${book.author}"></p>
+                    <div class="book-bottom"><strong class="price" th:text="${#numbers.formatDecimal(book.price.number, 0, 'COMMA', 0, 'POINT')} + ' ₫'"></strong>
+                        <form th:action="@{/cart/items}" method="post"><input type="hidden" name="bookId" th:value="${book.id}"><button class="add-button" type="submit" th:disabled="${stockMap.get(book).isZeroOrNegative()}" aria-label="Thêm vào giỏ">+</button></form>
+                    </div>
+                </div>
+            </article>
+        </div>
+        <div class="empty-state" th:if="${books.isEmpty()}"><div class="empty-icon">⌕</div><h3>Chưa tìm thấy sách phù hợp</h3><p>Thử một tên sách, tác giả hoặc thể loại khác nhé.</p></div>
+    </section>
+
+    <section id="admin" class="admin-panel" sec:authorize="hasRole('BOSS')">
+        <div><p class="eyebrow">KHU VỰC QUẢN TRỊ</p><h2>Thêm sách và nhập kho</h2><p class="muted">Thông tin sách được lưu vào SalesPoint Catalog và tồn kho SalesPoint Inventory.</p></div>
+        <form class="admin-form" th:action="@{/admin/books/add}" method="post">
+            <label>Tên sách<input name="name" required maxlength="160"></label>
+            <label>Tác giả<input name="author" required maxlength="120"></label>
+            <label>ISBN<input name="isbn" required maxlength="30"></label>
+            <label>Thể loại<input name="genre" required maxlength="80"></label>
+            <label>Giá (VND)<input name="price" type="number" min="0" step="1000" required></label>
+            <label>Số lượng nhập<input name="quantity" type="number" min="0" required></label>
+            <button class="button button-primary" type="submit">Lưu sách và tồn kho</button>
+        </form>
+    </section>
+</main>
+<footer class="footer"><span>BookStore</span><span>MVP · Spring Boot + SalesPoint</span></footer>
+</body>
+</html>
