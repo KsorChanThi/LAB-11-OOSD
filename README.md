@@ -36,3 +36,15 @@ Xem tài liệu bài tập trong [`docs/`](docs/).
 ## Ảnh giao diện
 
 ![Trang danh mục BookStore](docs/screenshots/catalog.png)
+
+### Toàn bộ ảnh chụp màn hình
+
+- [catalog.png](docs/screenshots/catalog.png)
+- [Screenshot 2026-12-01 224521.png](<docs/screenshots/Screenshot 2026-12-01 224521.png>)
+- [Screenshot 2026-12-01 224532.png](<docs/screenshots/Screenshot 2026-12-01 224532.png>)
+- [Screenshot 2026-12-01 224543.png](<docs/screenshots/Screenshot 2026-12-01 224543.png>)
+- [Screenshot 2026-12-01 224558.png](<docs/screenshots/Screenshot 2026-12-01 224558.png>)
+- [Screenshot 2026-12-01 224610.png](<docs/screenshots/Screenshot 2026-12-01 224610.png>)
+- [Screenshot 2026-12-01 224753.png](<docs/screenshots/Screenshot 2026-12-01 224753.png>)
+- [Screenshot 2026-12-01 225013.png](<docs/screenshots/Screenshot 2026-12-01 225013.png>)
+- [Screenshot 2026-12-01 225542.png](<docs/screenshots/Screenshot 2026-12-01 225542.png>)
